@@ -6,7 +6,6 @@
 #### 介绍
 web微服务：支持注册中心，负载均衡等机制，实现与springcloud互相调用。
 
-
 #### 软件架构
 软件架构说明
 软件包图
@@ -16,42 +15,55 @@ web微服务：支持注册中心，负载均衡等机制，实现与springcloud
 #### 源码目录
 
 ```shell
-bin
-`-- eureka-server.jar
-docs
-examples
-├── boot
-│   └── microboot.cj
-└── helloworld
-    ├── example_endpoint.cj
-    ├── example_properties.cj
-    ├── example_simple_withoutproperties.cj
-    └── example_webserver_cangjielib.cj
-resources
-`-- application.properties
+├── bin
+├── cjpm.lock
+├── cjpm.toml
+├── docs
+│   └── package.jpg
+├── examples
+│   ├── boot
+│   │   └── microboot.cj
+│   └── unit
+│       ├── example_endpoint.cj
+│       ├── example_properties.cj
+│       ├── example_simple_withoutproperties.cj
+│       └── example_webserver_cangjielib.cj
+├── full.json
+├── LICENSE
+├── README.md
+├── resources
+│   └── application.properties
 ├── src
+│   ├── common
+│   │   └── common.cj
 │   ├── config
 │   │   ├── constant.cj
-│   │   └── properties.cj
+│   │   ├── properties.cj
+│   │   └── resourcefile.cj
 │   ├── exception
 │   │   ├── connectionexception.cj
 │   │   ├── exceptionclassify.cj
 │   │   ├── microserviceexception.cj
 │   │   ├── nomappingfindexception.cj
+│   │   ├── sizetoobigexception.cj
 │   │   ├── systemexception.cj
 │   │   └── unsupportexception.cj
 │   ├── main.cj
 │   ├── registry
 │   │   ├── config.cj
+│   │   ├── consul.cj
 │   │   ├── discovery.cj
 │   │   ├── etcd.cj
 │   │   ├── eureka.cj
+│   │   ├── nacos.cj
 │   │   ├── registry.cj
 │   │   ├── registrymethod.cj
 │   │   └── zookeeper.cj
 │   ├── resttemplate
 │   │   ├── eurekaclient.cj
+│   │   ├── interceptor.cj
 │   │   ├── loadbalance.cj
+│   │   ├── refer.cj
 │   │   ├── resttemplate.cj
 │   │   └── roundrobbin.cj
 │   ├── trace
@@ -65,6 +77,8 @@ resources
 │       │   ├── jsoncodecs.cj
 │       │   ├── messagecodecs.cj
 │       │   ├── multipartcodecs.cj
+│       │   ├── requestjsonobject.cj
+│       │   ├── responsejsonobject.cj
 │       │   ├── urlencodedcodecs.cj
 │       │   └── xmlcodecs.cj
 │       ├── handler
@@ -99,11 +113,12 @@ resources
 │       │   ├── cannonserver.cj
 │       │   ├── defaultrouter.cj
 │       │   ├── filter
-│       │   ├── filterchain.cj
-│       │   ├── filter.cj
+│       │   │   ├── filterchain.cj
+│       │   │   └── filter.cj
 │       │   ├── fitlerrouter.cj
-│       │   ├── request.cj
-│       │   ├── response.cj
+│       │   ├── reqres
+│       │   │   ├── request.cj
+│       │   │   └── response.cj
 │       │   ├── router.cj
 │       │   └── servlet.cj
 │       ├── socket
@@ -116,19 +131,20 @@ resources
 │       │   ├── sockethandler.cj
 │       │   └── socketwrapper.cj
 │       └── web.cj
-test
-|-- HLT
-|   `-- hlt01_serve.cj
-|-- LLT
-|   `-- llt_01_webserver.cj
-`-- UT
-    |-- register.json
-    |-- ut01_registry.cj
-    |-- ut02_string.cj
-    |-- ut03_heartbeat.cj
-    `-- ut04_discovery.cj
+└── test
+    ├── HLT
+    │   └── hlt01_serve.cj
+    ├── LLT
+    │   └── llt_01_webserver.cj
+    └── UT
+        ├── register.json
+        ├── ut01_registry.cj
+        ├── ut02_string.cj
+        ├── ut03_heartbeat.cj
+        ├── ut04_discovery.cj
+        └── ut05_exception.cj
 ```
-- `bin` 第三方辅助程序
+- `bin` 第三方辅助程序,如注册中心
 - `doc` 库的设计文档、提案、库的使用文档、LLT 覆盖率报告
 - `src` 库源码目录
 - `resources` 配置文件目录
@@ -138,29 +154,27 @@ test
 #### 安装教程
 
 1.  cpm build
-2.  xxxx
-3.  xxxx
 
-#### 使用说明
+#### 配置文件使用说明 (resources/application.properties)
 ```shell
-server.name=hello
-server.port=8080
-server.registryAddress=http://localhost:8761/eureka/apps
-server.maxConnections=2000
-server.acceptCount=200
-server.uriEncoding=UTF-8
-server.maxHttpHeaderSize=8192
-server.maxHttpBodySize=81920
-server.connectionTimeout=3000
-server.logging.level=info
+server.name=hello                                               //服务名，用于注册和发现服务
+server.port=8080                                                //网络端口
+server.registryAddress=http://localhost:8761/eureka/apps        //微服务注册中心地址
+server.maxConnections=2000                                      //支持最大连接数
+server.acceptCount=200                                          //接受数
+server.uriEncoding=UTF-8                                        //编码
+server.maxHttpHeaderSize=8192                                   //http包头最大长度限制
+server.maxHttpBodySize=81920                                    //http包体最大长度限制
+server.connectionTimeout=3000                                   //连接超时时间
+server.logging.level=info                                       //日志级别
 ```
 
-#### 使用方式一 MicroBoot（自动装配，启动读取properties配置文件） 推荐！
+#### 使用方式一 MicroBoot（自动装配：启动读取properties配置文件） 推荐！
 
-1.  MicroBootApplication
-2.  Auto Defined ExceptionHandler
-3.  RestTemplate
-4.  Url Router
+1.  MicroBootApplication                            //定义启动类
+2.  Auto Defined ExceptionHandler                   //定义异常处理（可选）
+3.  RestTemplate                                    //定义客户端远程过程调用器（支持负载均衡器）
+4.  Url Router                                      //定义路由器规则
 
 ```shell
 class BootServlet <: IServlet{
@@ -180,22 +194,23 @@ func microbootServer(){
     let micro = MicroBootApplication()
     micro.getRouter().get("/fo", BootServlet())
     micro.run()
+
+    //下面代码发起一次调用测试
     println("do resttemplate call response="+micro.getRestTemplate().getForEntity("http://hello/fo",""))
 }
 main(): Unit{
     println("hello microbootServer")
-
     microbootServer()
-    sleep(1000000000*6000)
+    sleep(86400*365*Duration.second)
 }
 ```
 
-### 使用方式二 ManualServer（手工装配，不读取properties配置文件）
+### 使用方式二 ManualServer（手工装配：不读取properties配置文件）
 
-1.  Application
-2.  Registry
-3.  RestTemplate
-4.  Url Router
+1.  Application                                 //定义应用服务
+2.  Registry                                    //定义注册中心
+3.  RestTemplate                                //定义客户端远程过程调用器（支持负载均衡器）
+4.  Url Router                                  //定义路由器规则
 
 ```shell
 class DemoServlet <: IServlet{
@@ -210,20 +225,59 @@ func manualServer(){
     let rgs = EurekaRegistry().config(cfg)
     let ws = Application().name("hello").port(8000).registry(rgs);
     ws.getRouter().get("/fo", DemoServlet())
+    ws.run()
+
+    //下面代码发起一次调用测试
     spawn { => 
-      sleep(1000000000*10)
+      sleep(10*Duration.second)
       let resttemplate = RestTemplate(rgs)
       println(resttemplate.getForEntity("http://hello/fo",""))
     }
-    ws.run()
 }
 
 main(): Unit{
     println("hello manualServer")
     manualServer()
-    sleep(1000000000*6000)
+    sleep(86400*365*Duration.second)
 }
 ```
+
+### 使用方式三 ExternServer（使用外部WEB容器：仅使用本库提供的注册发现以及远程过程调用功能，这里是演示使用仓颉内置的web server）
+
+```shell
+func externServer(){
+    var cfg = Config()
+    cfg.url = "http://localhost:8761/eureka/apps"
+    let rgs = EurekaRegistry().config(cfg)
+    let resttemplate = RestTemplate(rgs)
+    var a = FuncHandler(
+        {
+            context => context.responseBuilder.body("hello world")
+        }
+    )
+
+    let ws = WebServer(8000, 3*Duration.second, 5*Duration.second)
+    .setAppName("hello")
+    .handle("/fo",a)
+    .registry(rgs);
+    ws.start()
+
+    //下面代码发起一次调用测试
+    spawn { => 
+      Common.sleeps(6)
+      println(resttemplate.getForEntity("http://hello/fo",""))
+    }
+
+}   
+
+main(): Unit{
+    println("hello externServer")
+    externServer()
+    sleep(86400*365*Duration.second)
+}
+    
+```
+
 ### 基本用法
 
 ### 1. 实现服务处理器
