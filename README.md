@@ -264,7 +264,7 @@ func externServer(){
 
     //下面代码发起一次调用测试
     spawn { => 
-      Common.sleeps(6)
+      Common.sleeps(6*Duration.second)
       println(resttemplate.getForEntity("http://hello/fo",""))
     }
 
