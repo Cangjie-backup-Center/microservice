@@ -1,0 +1,21 @@
+{
+  "instance": {
+    "instanceId": "app01:127.0.0.1:3033",
+    "app": "app01",
+    "ipAddr": "127.0.0.1",
+    "hostName": "127.0.0.1",
+    "status": "UP",
+    "port": {
+      "$": 11011,
+      "@enabled": false
+    },
+    "dataCenterInfo": {
+      "@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+      "name": "MyOwn"
+    },
+    "metadata": {
+      "@class": "java.util.Collections$EmptyMap"
+    }
+  }
+}
+

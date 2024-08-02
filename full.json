@@ -1,0 +1,42 @@
+{
+	"instance": {
+		"instanceId": "192.168.2.5:hello-spring-cloud-consumer:8762",
+		"app": "HELLO-SPRING-CLOUD-CONSUMER",
+		"appGroutName": null,
+		"ipAddr": "127.0.0.1",
+		"sid": "na",
+		"homePageUrl": null,
+		"statusPageUrl": null,
+		"healthCheckUrl": null,
+		"secureHealthCheckUrl": null,
+		"vipAddress": "demo-order2",
+		"secureVipAddress": "demo-order2",
+		"countryId": 1,
+		"dataCenterInfo": {
+			"@class": "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+			"name": "MyOwn"
+		},
+		"hostName": "127.0.0.1",
+		"status": "UP",
+		"leaseInfo": null,
+		"isCoordinatingDiscoveryServer": false,
+		"lastUpdatedTimestamp": 1529391461000,
+		"lastDirtyTimestamp": 1529391461000,
+		"actionType": null,
+		"asgName": null,
+		"overridden_status": "UNKNOWN",
+		"port": {
+			"$": 11102,
+			"@enabled": "false"
+		},
+		"securePort": {
+			"$": 7002,
+			"@enabled": "false"
+		},
+		"metadata": {
+			"@class": "java.util.Collections$EmptyMap"
+		}
+	}
+}
+
+
